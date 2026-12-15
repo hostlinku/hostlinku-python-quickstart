@@ -1,4 +1,4 @@
-"""List models for your Hostlinku key and send a single text prompt."""
+"""List active Hostlinku models and send a single Chat Completions prompt."""
 
 import argparse
 import getpass
@@ -34,7 +34,7 @@ def call(path, key, payload=None):
         request_id = error.headers.get("x-request-id")
         hint = {
             401: "Check your Hostlinku API key.",
-            404: "Run --list to check model availability for your key.",
+            404: "Run --list to check active model IDs.",
             429: "You may have hit a rate limit. Check your Console.",
         }.get(error.code, "See the Request Logs in your Console.")
         suffix = f" Request ID: {request_id}" if request_id else ""
@@ -45,8 +45,8 @@ def call(path, key, payload=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--list", action="store_true", help="list models available to this key")
-    parser.add_argument("--model", help="Hostlinku model ID")
+    parser.add_argument("--list", action="store_true", help="list active Hostlinku model IDs")
+    parser.add_argument("--model", help="Hostlinku model ID (e.g. deepseek-v4-1-flash)")
     parser.add_argument("--prompt", help="short text prompt for the selected model")
     args = parser.parse_args()
     if not args.list and not (args.model and args.prompt):
@@ -58,7 +58,8 @@ def main():
 
     if args.list:
         catalog = call("/models", key.strip())
-        print(f"Service Mode: {catalog.get('service_mode') or 'not reported'}")
+        if catalog.get("service_mode"):
+            print(f"Service Mode: {catalog['service_mode']}")
         for model in catalog.get("data", []):
             print(model["id"])
         return
