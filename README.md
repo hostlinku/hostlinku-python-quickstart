@@ -1,28 +1,28 @@
 # Hostlinku Python Quickstart
 
-List the AI models available to a Hostlinku API key and send your first OpenAI-compatible Chat Completions request in Python. This example uses only the Python standard library.
+List active Hostlinku models and send your first OpenAI-compatible Chat Completions request in Python — built for **Direct GPU Inference (Dedicated)** and **Performance** workloads using only the Python standard library.
 
 ## Run it
 
 1. Use Python 3.10 or newer and create an API key in the [Hostlinku Console](https://console.hostlinku.com/).
-2. Clone this repository and list models for your key:
+2. Clone this repository and list active models:
 
    ```sh
    python quickstart.py --list
    ```
 
-3. Copy a text chat model ID from the list:
+3. Send a test prompt with a model ID (for example `deepseek-v4-1-flash` or `glm-5-3-flash`):
 
    ```sh
-   python quickstart.py --model "YOUR_MODEL_ID" --prompt "Explain SSE in one sentence."
+   python quickstart.py --model "deepseek-v4-1-flash" --prompt "Explain SSE in one sentence."
    ```
 
-Set `HOSTLINKU_API_KEY` in your environment or enter it at the masked prompt. On systems where Python is installed as `python3`, use that command instead. Listing models only reads the catalog. Sending a prompt makes one potentially billable request with a 256-token output limit.
+Set `HOSTLINKU_API_KEY` in your environment or enter it at the masked prompt. On systems where Python is installed as `python3`, use that command instead. Listing models only reads `/v1/models`. Sending a prompt makes one billable request with a 256-token output limit.
 
-If a model works with one key and is unavailable with another, check the [Service Mode](https://docs.hostlinku.com/en/service-modes) of each key. The model list is scoped to the key.
+One Hostlinku API key accesses all active models; each model routes automatically to its **Dedicated** (direct GPU) or **Performance** lane. See [Service Modes](https://docs.hostlinku.com/service-modes) for details.
 
 ## Bahasa Indonesia
 
-Jalankan `python quickstart.py --list` untuk melihat model sesuai mode API key. Salin ID model teks, lalu gunakan `--model` dan `--prompt` untuk mengirim satu permintaan.
+Jalankan `python quickstart.py --list` untuk melihat daftar model aktif Hostlinku. Pilih ID model (mis. `deepseek-v4-1-flash` atau `glm-5-3-flash`), lalu jalankan `--model` dan `--prompt` untuk mengirim satu permintaan.
 
-[Chat Completions API](https://docs.hostlinku.com/en/chat-completions) · [Model catalog](https://hostlinku.com/models) · [Hostlinku](https://hostlinku.com/)
+[Chat Completions API](https://docs.hostlinku.com/chat-completions) · [Models & Pricing](https://hostlinku.com/pricing) · [Hostlinku](https://hostlinku.com/)
