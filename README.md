@@ -4,7 +4,7 @@ List active Hostlinku models and send your first OpenAI-compatible Chat Completi
 
 ## Run it
 
-1. Use Python 3.10 or newer and create an API key in the [Hostlinku Console](https://console.hostlinku.com/).
+1. Use Python 3.10 or newer and create an API key in the [Hostlinku Console](https://console.hostlinku.cloud/).
 2. Clone this repository and list active models:
 
    ```sh
