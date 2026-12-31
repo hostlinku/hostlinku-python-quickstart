@@ -1,6 +1,6 @@
 # Hostlinku Python Quickstart
 
-List active Hostlinku models and send your first OpenAI-compatible Chat Completions request in Python — built for **Direct GPU Inference (Dedicated)** and **Performance** workloads using only the Python standard library.
+List active Hostlinku models and send your first OpenAI-compatible Chat Completions request in Python — built for **Priority**, **Performance**, and **Serverless** workloads using only the Python standard library.
 
 ## Run it
 
@@ -19,7 +19,7 @@ List active Hostlinku models and send your first OpenAI-compatible Chat Completi
 
 Set `HOSTLINKU_API_KEY` in your environment or enter it at the masked prompt. On systems where Python is installed as `python3`, use that command instead. Listing models only reads `/v1/models`. Sending a prompt makes one billable request with a 256-token output limit.
 
-One Hostlinku API key accesses all active models; each model routes automatically to its **Dedicated** (direct GPU) or **Performance** lane. See [Service Modes](https://docs.hostlinku.com/service-modes) for details.
+One Hostlinku API key accesses the models returned by `/v1/models`; the selected model determines whether it uses the **Priority**, **Performance**, or **Serverless** service mode. See [Service Modes](https://docs.hostlinku.com/service-modes) for details.
 
 ## Bahasa Indonesia
 
